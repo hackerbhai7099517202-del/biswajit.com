@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biswajit Rabha | Connect With Me</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(-45deg, #0f172a, #1e1b4b, #2e1065, #0f172a);
+            --card-bg: rgba(255, 255, 255, 0.04);
+            --btn-bg: rgba(255, 255, 255, 0.06);
+            --btn-hover: rgba(255, 255, 255, 0.12);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary: #38bdf8;
+            --secondary: #a855f7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            animation: fadeInUp 1s ease;
+        }
+
+        /* Top Share Action Toggle */
+        .top-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+        }
+        .share-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 8px 14px;
+            border-radius: 50px;
+            font-size: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            backdrop-filter: blur(10px);
+        }
+        .share-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Profile Branding Setup */
+        .profile-card {
+            margin-bottom: 30px;
+        }
+        .avatar-container {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 15px;
+        }
+        .profile-avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(255,255,255,0.2);
+            padding: 3px;
+        }
+        .verified-badge {
+            position: absolute;
+            bottom: 2px;
+            right: 2px;
+            background: #0095f6;
+            color: white;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            font-size: 11px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 2px solid #0f172a;
+        }
+        .profile-card h1 {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 4px;
+        }
+        .profile-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* Links Container Grid */
+        .links-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 35px;
+        }
+        .link-item {
+            background: var(--btn-bg);
+            border: 1px solid var(--border-color);
+            padding: 16px 20px;
+            border-radius: 16px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(12px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .link-item::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+            transition: 0.5s;
+        }
+        .link-item:hover::before {
+            left: 100%;
+        }
+        .link-item:hover {
+            transform: translateY(-3px);
+            background: var(--btn-hover);
+            border-color: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 10px 20px -10px rgba(0,0,0,0.5);
+        }
+        .link-item:active {
+            transform: translateY(-1px);
+        }
+        .link-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .link-left i {
+            font-size: 18px;
+            width: 24px;
+            text-align: center;
+        }
+        .link-item .arrow-icon {
+            font-size: 12px;
+            color: var(--text-muted);
+            transition: transform 0.3s;
+        }
+        .link-item:hover .arrow-icon {
+            transform: translateX(3px);
+            color: var(--text-main);
+        }
+
+        /* Color overrides for branding sync */
+        .insta-link i { color: #e1306c; }
+        .gh-link i { color: #ffffff; }
+        .web-link i { color: var(--primary); }
+
+        /* Social Micro-Icons Row */
+        .social-row {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+        .social-icon {
+            color: var(--text-muted);
+            font-size: 22px;
+            text-decoration: none;
+            transition: color 0.2s, transform 0.2s;
+        }
+        .social-icon:hover {
+            color: var(--text-main);
+            transform: scale(1.1);
+        }
+
+        .footer-credit {
+            font-size: 11px;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="top-actions">
+        <button class="share-btn" onclick="copyPageLink()">
+            <i class="fa-regular fa-share-from-square"></i> <span id="share-txt">Share</span>
+        </button>
+    </div>
+
+    <div class="profile-card">
+        <div class="avatar-container">
+            <img src="developer.jpg" alt="Biswajit Rabha" class="profile-avatar" onerror="this.src='https://ui-avatars.com/api/?name=Biswajit+Rabha&background=a855f7&color=fff'">
+            <div class="verified-badge"><i class="fa-solid fa-check"></i></div>
+        </div>
+        <h1>Biswajit Rabha</h1>
+        <p>Full Stack Student Developer & Tech Designer</p>
+    </div>
+
+    <div class="links-grid">
+        <a href="https://7099517202-del.github.io/" target="_blank" class="link-item web-link">
+            <div class="link-left">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>JNM College Routine Dashboard</span>
+            </div>
+            <i class="fa-solid fa-chevron-right arrow-icon"></i>
+        </a>
+
+        <a href="https://instagram.com/rabha_bisswajit" target="_blank" class="link-item insta-link">
+            <div class="link-left">
+                <i class="fa-brands fa-instagram"></i>
+                <span>Instagram (Main Profile)</span>
+            </div>
+            <i class="fa-solid fa-chevron-right arrow-icon"></i>
+        </a>
+
+        <a href="https://instagram.com/biswajit_jur" target="_blank" class="link-item insta-link">
+            <div class="link-left">
+                <i class="fa-brands fa-instagram"></i>
+                <span>Instagram (Secondary Back)</span>
+            </div>
+            <i class="fa-solid fa-chevron-right arrow-icon"></i>
+        </a>
+
+        <a href="https://github.com/7099517202-del" target="_blank" class="link-item gh-link">
+            <div class="link-left">
+                <i class="fa-brands fa-github"></i>
+                <span>Follow My GitHub Projects</span>
+            </div>
+            <i class="fa-solid fa-chevron-right arrow-icon"></i>
+        </a>
+    </div>
+
+    <div class="social-row">
+        <a href="https://instagram.com/rabha_bisswajit" target="_blank" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://github.com/7099517202-del" target="_blank" class="social-icon"><i class="fa-brands fa-github"></i></a>
+    </div>
+
+    <div class="footer-credit">
+        Powered by Biswajit Core Engine
+    </div>
+</div>
+
+<script>
+    // Copy URL Script Utility Engine
+    function copyPageLink() {
+        const currentUrl = window.location.href;
+        navigator.clipboard.writeText(currentUrl).then(() => {
+            const btnTxt = document.getElementById("share-txt");
+            btnTxt.innerText = "Copied!";
+            setTimeout(() => {
+                btnTxt.innerText = "Share";
+            }, 2000);
+        }).catch(err => {
+            console.error('Failed to isolate link copy script context: ', err);
+        });
+    }
+</script>
+</body>
+</html>
